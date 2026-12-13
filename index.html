@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>沖繩行 2027/1/6–1/10</title>
+<meta name="claude:search" content="沖繩五日四夜手機旅遊書。每日行程時間軸、Google 地圖導航、航班與住宿、行李清單與日幣匯率換算、緊急聯絡。日系海島風格，大字好讀。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f4fafb;--card:#ffffff;--ink:#12303a;--sub:#4a6772;--sea:#0e7c94;--sea2:#d9f0f4;--coral:#e8603c;--line:#bfdde3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f26;--card:#16303a;--ink:#eef8fa;--sub:#a9c7cf;--sea:#5fd0e6;--sea2:#1d4553;--coral:#ff8a65;--line:#2b5666}}
+html{scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px}
+.sub{color:var(--sub)}
+.sea{color:var(--sea)}
+.tab-on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tab-off{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.map-btn{background:var(--coral);color:#fff;font-weight:700;border-radius:14px;display:block;text-align:center;padding:12px;font-size:18px}
+.chip{background:var(--sea2);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:600}
+.tl{border-left:4px solid var(--sea);margin-left:10px;padding-left:18px}
+.dot{position:absolute;left:-29px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--coral);border:3px solid var(--bg)}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--sea);flex:none}
+input[type=number]{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;font-size:20px;width:100%}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-20" style="background:var(--bg);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)">
+  <div class="px-4 pt-3 flex items-baseline justify-between">
+    <h1 class="text-2xl font-black sea">🌺 沖繩行</h1>
+    <span class="sub text-base font-semibold">2027/1/6 – 1/10</span>
+  </div>
+  <nav id="dayTabs" class="flex gap-2 overflow-x-auto px-4 py-3" style="scrollbar-width:none"></nav>
+</header>
+
+<main class="px-4 pt-4 max-w-xl mx-auto">
+  <section id="p-days"></section>
+
+  <section id="p-stay" class="hidden space-y-4">
+    <h2 class="text-2xl font-black sea">✈️ 航班</h2>
+    <div class="card p-4 space-y-2">
+      <div class="chip inline-block">去程 1/6</div>
+      <p class="text-xl font-bold">台北桃園 TPE → 那霸 OKA</p>
+      <p>航班／時間：<span class="sub">請填入</span></p>
+      <p>航廈：<span class="sub">請填入</span>　訂位代號：<span class="sub">請填入</span></p>
+    </div>
+    <div class="card p-4 space-y-2">
+      <div class="chip inline-block">回程 1/10</div>
+      <p class="text-xl font-bold">那霸 OKA → 台北桃園 TPE</p>
+      <p>航班／時間：<span class="sub">請填入</span></p>
+      <p>航廈：<span class="sub">請填入</span>　訂位代號：<span class="sub">請填入</span></p>
+    </div>
+    <h2 class="text-2xl font-black sea pt-2">🏨 住宿</h2>
+    <div class="card p-4 space-y-2">
+      <div class="chip inline-block">1/6 – 1/8 · 那霸</div>
+      <p class="text-xl font-bold">飯店名稱：<span class="sub">請填入</span></p>
+      <p>地址：<span class="sub">請填入</span></p>
+      <p>Check-in／out：<span class="sub">請填入</span></p>
+      <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%82%A3%E9%9C%B8+%E9%A3%AF%E5%BA%97">📍 在地圖找那霸飯店</a>
+    </div>
+    <div class="card p-4 space-y-2">
+      <div class="chip inline-block">1/8 – 1/10 · 北部或那霸</div>
+      <p class="text-xl font-bold">飯店名稱：<span class="sub">請填入</span></p>
+      <p>地址：<span class="sub">請填入</span></p>
+      <p>Check-in／out：<span class="sub">請填入</span></p>
+    </div>
+    <p class="sub text-base">※ 訂好後把資料給我，我再幫你填進來。</p>
+  </section>
+
+  <section id="p-tools" class="hidden space-y-4">
+    <h2 class="text-2xl font-black sea">💱 匯率換算</h2>
+    <div class="card p-4 space-y-3">
+      <label class="block font-bold">匯率（1 日幣 = ? 台幣）</label>
+      <input id="rate" type="number" step="0.001" value="0.21" inputmode="decimal">
+      <label class="block font-bold">日幣 JPY</label>
+      <input id="jpy" type="number" placeholder="例如 1000" inputmode="decimal">
+      <label class="block font-bold">台幣 TWD</label>
+      <input id="twd" type="number" placeholder="自動換算" inputmode="decimal">
+    </div>
+    <h2 class="text-2xl font-black sea pt-2">🧳 行前清單</h2>
+    <div id="checklist" class="card p-4 space-y-3"></div>
+    <button id="resetList" class="w-full tab-off rounded-2xl py-3 font-bold">清除全部勾選</button>
+  </section>
+
+  <section id="p-sos" class="hidden space-y-4">
+    <h2 class="text-2xl font-black sea">🚨 緊急電話</h2>
+    <div class="card p-4 space-y-3">
+      <a class="map-btn" href="tel:110">警察 110</a>
+      <a class="map-btn" href="tel:119">火警／救護車 119</a>
+      <a class="map-btn" style="background:var(--sea)" href="tel:+886800085095">外交部旅外緊急專線 +886-800-085-095</a>
+      <a class="map-btn" style="background:var(--sea)" href="tel:+815038162787">日本觀光廳 24 小時諮詢 050-3816-2787</a>
+    </div>
+    <div class="card p-4 space-y-1">
+      <h3 class="text-xl font-bold">🏛 駐外館處</h3>
+      <p>沖繩由台北駐福岡經濟文化辦事處那霸分處服務。</p>
+      <p class="sub">電話／地址：請出發前至外交部領事事務局官網確認並填入。</p>
+    </div>
+    <div class="card p-4 space-y-1">
+      <h3 class="text-xl font-bold">📶 網卡／eSIM</h3>
+      <p class="sub">供應商、天數、啟用方式：請填入</p>
+    </div>
+    <div class="card p-4 space-y-1">
+      <h3 class="text-xl font-bold">🛡 旅遊保險</h3>
+      <p class="sub">保險公司、保單號碼、理賠專線：請填入</p>
+    </div>
+    <div class="card p-4 space-y-1">
+      <h3 class="text-xl font-bold">📝 備忘</h3>
+      <p>1 月沖繩約 15–20°C，海邊風大，帶薄外套。</p>
+      <p>開車需備「駕照日文譯本」＋台灣駕照正本。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="fixed bottom-0 inset-x-0 z-20 grid grid-cols-4" style="background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)">
+  <button data-p="days" class="nav py-2 text-center"><div class="text-2xl">🗓</div><div class="text-sm font-bold">行程</div></button>
+  <button data-p="stay" class="nav py-2 text-center"><div class="text-2xl">🏨</div><div class="text-sm font-bold">航班住宿</div></button>
+  <button data-p="tools" class="nav py-2 text-center"><div class="text-2xl">🧳</div><div class="text-sm font-bold">清單匯率</div></button>
+  <button data-p="sos" class="nav py-2 text-center"><div class="text-2xl">🚨</div><div class="text-sm font-bold">緊急備忘</div></button>
+</footer>
+
+<script>
+const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const days=[
+{d:"1/6 三",t:"抵達那霸・國際通",s:[
+["午後","那霸機場 → 飯店","單軌電車 Yui Rail 約 15 分","1 小時","先寄放行李、Check-in。買 Yui Rail 1–2 日券較划算。","那霸機場"],
+["16:30","國際通","步行","2–3 小時","必吃：沖繩麵、石垣牛串燒、紅芋塔。","那霸 國際通"],
+["19:00","牧志公設市場","步行 10 分","1.5 小時","一樓買海鮮、二樓代客料理，晚餐首選。","牧志公設市場"]]},
+{d:"1/7 四",t:"首里城與古都散策",s:[
+["09:00","首里城公園","單軌至首里站＋步行 15 分","2.5 小時","收費區約 ¥400。正殿復原進度與開放區域請查官網。","首里城公園"],
+["12:00","首里そば／首里午餐","步行","1 小時","首里一帶有不少沖繩麵老店。","首里そば 首里"],
+["14:00","玉陵・金城町石疊道","步行","1.5 小時","世界遺產王陵與石板坡道，拍照很美。","玉陵"],
+["17:00","返回那霸休息","單軌電車","—","晚餐可選居酒屋，品嚐泡盛與海葡萄。","那霸 居酒屋"]]},
+{d:"1/8 五",t:"美麗海水族館（北部）",s:[
+["08:00","租車出發","高速公路＋國道，約 2 小時","2 小時","建議當天租車；也可搭高速巴士 117／120。","那霸機場 租車"],
+["10:30","沖繩美麗海水族館","自駕","3–4 小時","門票約 ¥2,180（以官網為準）。黑潮之海鯨鯊必看，下午有海豚秀。","沖繩美麗海水族館"],
+["14:30","備瀬福木林道","自駕 5 分","1 小時","古老福木並木，可租腳踏車慢慢逛。","備瀬のフクギ並木"],
+["16:00","古宇利大橋／古宇利島","自駕 30 分","1.5 小時","跨海大橋，日落前拍照；島上蝦蝦飯有名。","古宇利大橋"],
+["18:30","返回那霸","自駕約 1.5 小時","—","可還車後在市區用晚餐。","那霸"]]},
+{d:"1/9 六",t:"Parco City 購物與海邊",s:[
+["10:30","Parco City（浦添）","單軌＋公車或計程車","3–4 小時","沖繩最大型購物商場，日系品牌與美食街。","PARCO CITY 浦添"],
+["14:30","美國村 American Village","公車或計程車約 30–40 分","2.5 小時","摩天輪、海邊日落、美式雜貨與咖啡。","美國村 北谷"],
+["18:30","日落海灘（北谷）","步行","1 小時","夕陽名所，天氣好別錯過。","北谷 日落海灘"]]},
+{d:"1/10 日",t:"伴手禮與返程",s:[
+["09:30","退房／國際通補買伴手禮","步行","2 小時","必買：紅芋塔、黑糖、シークヮーサー飲品。","國際通 伴手禮"],
+["12:00","那霸機場","單軌電車","—","提早 2.5 小時抵達，機場免稅店可補買。","那霸機場"]]}
+];
+const tabs=document.getElementById("dayTabs"),box=document.getElementById("p-days");
+days.forEach((x,i)=>{
+ const b=document.createElement("button");b.textContent="Day "+(i+1);
+ b.className="shrink-0 rounded-full px-5 py-2 font-bold text-lg tab-off";b.dataset.i=i;
+ b.onclick=()=>{document.getElementById("d"+i).scrollIntoView({behavior:"smooth"});showPage("days");mark(i)};
+ tabs.appendChild(b);
+ const sec=document.createElement("div");sec.id="d"+i;sec.className="mb-8";
+ sec.innerHTML=`<div class="mb-3"><span class="chip">Day ${i+1} · ${x.d}</span><h2 class="text-2xl font-black mt-1">${x.t}</h2></div><div class="tl space-y-5">`+
+ x.s.map(s=>`<div class="relative card p-4"><span class="dot"></span>
+ <div class="text-xl font-black sea">${s[0]}</div>
+ <div class="text-xl font-bold">${s[1]}</div>
+ <p>🚆 ${s[2]}</p><p>⏱ 停留 ${s[3]}</p><p class="sub">📝 ${s[4]}</p>
+ <a class="map-btn mt-3" target="_blank" rel="noopener" href="${G(s[5])}">📍 Google 地圖導航</a></div>`).join("")+`</div>`;
+ box.appendChild(sec);
+});
+function mark(n){[...tabs.children].forEach((b,i)=>{b.className="shrink-0 rounded-full px-5 py-2 font-bold text-lg "+(i===n?"tab-on":"tab-off")})}
+mark(0);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.id.slice(1);mark(n);tabs.children[n].scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-30% 0px -60% 0px"});
+days.forEach((_,i)=>io.observe(document.getElementById("d"+i)));
+
+function showPage(p){
+ ["days","stay","tools","sos"].forEach(k=>document.getElementById("p-"+k).classList.toggle("hidden",k!==p));
+ tabs.parentElement.style.display=p==="days"?"":"none";
+ document.querySelectorAll(".nav").forEach(b=>{b.style.color=b.dataset.p===p?"var(--sea)":"var(--sub)"});
+ if(p!=="days")window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.p));
+showPage("days");
+tabs.parentElement.style.display="";
+
+const items=["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日幣現金／信用卡","機票／訂房憑證","駕照＋日文譯本","網卡或 eSIM","行動電源・充電線","轉接頭（日本 A 型兩孔）","薄外套／防風外套","泳衣（水族館周邊海灘可選）","常備藥品・保險資料","環保袋（伴手禮）"];
+const KEY="okinawa-checks";let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const cl=document.getElementById("checklist");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function drawList(){cl.innerHTML=items.map((t,i)=>`<label class="flex items-center gap-3"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><span style="${st[i]?"text-decoration:line-through;opacity:.6":""}">${t}</span></label>`).join("");
+ cl.querySelectorAll("input").forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;save();drawList()})}
+drawList();
+document.getElementById("resetList").onclick=()=>{st={};save();drawList()};
+
+const r=document.getElementById("rate"),j=document.getElementById("jpy"),t=document.getElementById("twd");
+const rv=()=>parseFloat(r.value)||0;
+j.oninput=()=>{t.value=j.value?(j.value*rv()).toFixed(0):""};
+t.oninput=()=>{j.value=(t.value&&rv())?(t.value/rv()).toFixed(0):""};
+r.oninput=()=>j.oninput();
+</script>
+</body>
+</html>
