@@ -31,7 +31,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:132px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--hh,132px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;
   padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{text-wrap:balance;margin:0}
@@ -229,7 +229,7 @@ const tabs=document.getElementById("tabs"),box=document.getElementById("p-days")
 days.forEach((x,i)=>{
   const b=document.createElement("button");
   b.type="button";b.className="tab";b.textContent="Day "+(i+1);
-  b.onclick=()=>{showPage("days");document.getElementById("d"+i).scrollIntoView({behavior:"smooth"});mark(i,true)};
+  b.onclick=()=>{showPage("days");jumping=true;document.getElementById("d"+i).scrollIntoView({behavior:"auto",block:"start"});mark(i,true);setTimeout(()=>{jumping=false},120)};
   tabs.appendChild(b);
   const sec=document.createElement("article");sec.id="d"+i;
   sec.innerHTML=
@@ -242,7 +242,7 @@ days.forEach((x,i)=>{
      <a class="go" target="_blank" rel="noopener" href="${G(s[5])}">${PIN}Google 地圖導航</a></div></div>`).join("")+`</div>`;
   box.appendChild(sec);
 });
-let cur=-1;
+let cur=-1,jumping=false;
 function mark(n,center){
   if(n===cur)return;cur=n;
   [...tabs.children].forEach((b,i)=>{if(i===n)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
@@ -250,7 +250,7 @@ function mark(n,center){
 }
 mark(0);
 if("IntersectionObserver" in window){
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.id.slice(1);mark(n,true)}})},{rootMargin:"-25% 0px -65% 0px"});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!jumping){const n=+e.target.id.slice(1);mark(n,true)}})},{rootMargin:"-25% 0px -65% 0px"});
   days.forEach((_,i)=>io.observe(document.getElementById("d"+i)));
 }
 
@@ -262,6 +262,13 @@ function showPage(p){
 }
 document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>showPage(b.dataset.p));
 showPage("days");
+
+/* keep scroll offset equal to the real header height */
+(function(){
+  const h=document.getElementById("top"),set=()=>document.documentElement.style.setProperty("--hh",h.offsetHeight+"px");
+  set();
+  if("ResizeObserver" in window)new ResizeObserver(set).observe(h);else addEventListener("resize",set);
+})();
 
 /* countdown to 2027-01-06 */
 (function(){
