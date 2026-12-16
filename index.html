@@ -2,186 +2,279 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>沖繩行 2027/1/6–1/10</title>
-<meta name="claude:search" content="沖繩五日四夜手機旅遊書。每日行程時間軸、Google 地圖導航、航班與住宿、行李清單與日幣匯率換算、緊急聯絡。日系海島風格，大字好讀。">
+<title>沖繩行旅遊書</title>
+<meta name="claude:search" content="沖繩 2027 年 1 月 6 日至 10 日的手機旅遊書。每天一段時間軸行程，附 Google 地圖導航按鈕，另有航班與住宿、行前清單、日幣換台幣工具和緊急聯絡。藍染與首里朱紅配色，大字好讀，適合戶外強光。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4fafb;--card:#ffffff;--ink:#12303a;--sub:#4a6772;--sea:#0e7c94;--sea2:#d9f0f4;--coral:#e8603c;--line:#bfdde3;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f26;--card:#16303a;--ink:#eef8fa;--sub:#a9c7cf;--sea:#5fd0e6;--sea2:#1d4553;--coral:#ff8a65;--line:#2b5666}}
-html{scroll-padding-top:120px}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px}
-.sub{color:var(--sub)}
-.sea{color:var(--sea)}
-.tab-on{background:var(--sea);color:#fff;border-color:var(--sea)}
-.tab-off{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.map-btn{background:var(--coral);color:#fff;font-weight:700;border-radius:14px;display:block;text-align:center;padding:12px;font-size:18px}
-.chip{background:var(--sea2);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:600}
-.tl{border-left:4px solid var(--sea);margin-left:10px;padding-left:18px}
-.dot{position:absolute;left:-29px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--coral);border:3px solid var(--bg)}
-input[type=checkbox]{width:28px;height:28px;accent-color:var(--sea);flex:none}
-input[type=number]{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;font-size:20px;width:100%}
+/* Plan: 琉球藍染 indigo bands with seigaiha waves, 首里城 vermilion for actions, sea-teal for the route line.
+   Layout: one column, full-bleed day bands, stops hang off a left route line with the time in the margin. */
+:root{
+  --paper:#F2F6F5; --surface:#FFFFFF; --ink:#10202E; --sub:#43586A; --line:#C9D8D8;
+  --band:#12263F; --on-band:#F2F6F5; --shu:#B8281A; --on-shu:#FFFFFF; --sea:#0B7285; --sea-soft:#DCEEF0;
+  --serif:"Noto Serif TC","Songti TC","Hiragino Mincho ProN",serif;
+  --sans:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1722; --surface:#13222F; --ink:#EAF2F3; --sub:#A3B8C4; --line:#27404F;
+    --band:#08111A; --on-band:#EAF2F3; --shu:#FF7A66; --on-shu:#1A0A07; --sea:#5CC8DA; --sea-soft:#17323C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1722; --surface:#13222F; --ink:#EAF2F3; --sub:#A3B8C4; --line:#27404F;
+  --band:#08111A; --on-band:#EAF2F3; --shu:#FF7A66; --on-shu:#1A0A07; --sea:#5CC8DA; --sea-soft:#17323C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:132px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
+  padding-top:env(safe-area-inset-top,0px)}
+.top h1{font-family:var(--serif);font-weight:900;font-size:1.625rem;line-height:1.2;letter-spacing:.04em}
+.headrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tab{scroll-snap-align:center;flex:none;min-width:84px;min-height:48px;border:2px solid var(--ink);background:transparent;color:var(--ink);
+  font:700 1.0625rem/1 var(--sans);padding:0 18px;border-radius:6px;cursor:pointer}
+.tab[aria-current="true"]{background:var(--ink);color:var(--paper)}
+
+/* day band */
+.band{position:relative;background-color:var(--band);color:var(--on-band);overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='48' cy='0' r='22'/%3E%3Ccircle cx='48' cy='0' r='16'/%3E%3Ccircle cx='48' cy='0' r='10'/%3E%3C/g%3E%3C/svg%3E")}
+.band-in{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:end;padding:28px 16px 24px}
+.num{font-family:var(--serif);font-weight:900;font-size:6.5rem;line-height:.8;grid-row:1 / span 2;letter-spacing:-.02em}
+.date{font-weight:700;font-size:1.125rem;opacity:.9;align-self:end}
+.dtitle{font-family:var(--serif);font-weight:900;font-size:1.625rem;line-height:1.3;align-self:start}
+.hanko{position:absolute;top:16px;right:16px;width:56px;height:56px;background:var(--shu);color:var(--on-shu);
+  font-family:var(--serif);font-weight:900;font-size:1.0625rem;line-height:1.1;display:grid;place-items:center;
+  text-align:center;border-radius:4px;transform:rotate(4deg)}
+.sun{padding:0 16px 20px;font-size:1rem;opacity:.85}
+
+/* stops */
+.stops{padding:28px 16px 40px;max-width:36rem;margin:0 auto}
+.stop{display:grid;grid-template-columns:4.75rem 1fr}
+.time{font-family:var(--serif);font-weight:900;font-size:1.375rem;line-height:1.3;padding-top:2px;font-variant-numeric:tabular-nums}
+.body{position:relative;border-left:3px solid var(--sea);padding:0 0 36px 20px;min-width:0}
+.body::before{content:"";position:absolute;left:-11px;top:8px;width:19px;height:19px;border-radius:50%;
+  background:var(--paper);border:4px solid var(--shu)}
+.stop:last-child .body{padding-bottom:0;border-left-color:transparent}
+.stop:last-child .body::after{content:"";position:absolute;left:-3px;top:27px;bottom:0;width:3px;background:var(--sea);display:none}
+.place{font-family:var(--serif);font-weight:900;font-size:1.4375rem;line-height:1.35}
+dl{margin:10px 0 14px;display:grid;grid-template-columns:3.25rem 1fr;gap:4px 8px}
+dt{color:var(--sea);font-weight:700}
+dd{margin:0;min-width:0;overflow-wrap:anywhere}
+dd.note{color:var(--ink)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--shu);color:var(--on-shu);
+  font-weight:900;font-size:1.1875rem;text-decoration:none;border-radius:6px;padding:0 16px}
+.go svg{width:24px;height:24px;flex:none}
+.go:active{transform:translateY(1px)}
+
+/* other pages */
+.page{padding:28px 16px 40px;max-width:36rem;margin:0 auto}
+.page h2{font-family:var(--serif);font-weight:900;font-size:1.75rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.page h2:not(:first-child){margin-top:40px}
+.sheet{background:var(--surface);border:2px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+.sheet h3{font-family:var(--serif);font-weight:900;font-size:1.3125rem;margin-bottom:6px}
+.tag{display:inline-block;background:var(--sea-soft);color:var(--ink);font-weight:700;font-size:1rem;padding:2px 12px;border-radius:4px;margin-bottom:8px}
+.todo{color:var(--sub)}
+.lbl{display:block;font-weight:700;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+input[type=number]{width:100%;min-height:56px;font:700 1.5rem var(--sans);color:var(--ink);background:var(--paper);
+  border:2px solid var(--ink);border-radius:6px;padding:0 14px;font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;border:3px solid var(--ink);border-radius:4px;background:var(--surface);
+  display:grid;place-items:center;margin:0}
+.check input:checked{background:var(--sea);border-color:var(--sea)}
+.check input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.check input:checked + span{text-decoration:line-through;color:var(--sub)}
+.ghost{width:100%;min-height:52px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 1.0625rem var(--sans);border-radius:6px;cursor:pointer}
+.call{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:64px;padding:10px 16px;border-radius:6px;text-decoration:none;
+  background:var(--shu);color:var(--on-shu);font-weight:900;font-size:1.1875rem;margin-bottom:10px}
+.call.alt{background:var(--band);color:var(--on-band)}
+.call small{font-weight:500;font-size:1rem;opacity:.92}
+.hidden{display:none !important}
+
+/* bottom nav */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:2px solid var(--ink);
+  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock button{background:none;border:0;color:var(--sub);font:700 .9375rem/1.2 var(--sans);min-height:64px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;cursor:pointer;border-top:4px solid transparent;margin-top:-2px}
+.dock button svg{width:28px;height:28px}
+.dock button[aria-current="page"]{color:var(--ink);border-top-color:var(--shu)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="sticky top-0 z-20" style="background:var(--bg);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)">
-  <div class="px-4 pt-3 flex items-baseline justify-between">
-    <h1 class="text-2xl font-black sea">🌺 沖繩行</h1>
-    <span class="sub text-base font-semibold">2027/1/6 – 1/10</span>
+<header class="top" id="top">
+  <div class="headrow">
+    <h1>沖繩行</h1>
+    <span id="count" style="font-weight:700;font-size:1.0625rem">2027/1/6 – 1/10</span>
   </div>
-  <nav id="dayTabs" class="flex gap-2 overflow-x-auto px-4 py-3" style="scrollbar-width:none"></nav>
+  <nav id="tabs" class="tabs" aria-label="選擇日期"></nav>
 </header>
 
-<main class="px-4 pt-4 max-w-xl mx-auto">
-  <section id="p-days"></section>
+<main>
+  <section id="p-days" aria-label="每日行程"></section>
 
-  <section id="p-stay" class="hidden space-y-4">
-    <h2 class="text-2xl font-black sea">✈️ 航班</h2>
-    <div class="card p-4 space-y-2">
-      <div class="chip inline-block">去程 1/6</div>
-      <p class="text-xl font-bold">台北桃園 TPE → 那霸 OKA</p>
-      <p>航班／時間：<span class="sub">請填入</span></p>
-      <p>航廈：<span class="sub">請填入</span>　訂位代號：<span class="sub">請填入</span></p>
+  <section id="p-stay" class="page hidden" aria-label="航班與住宿">
+    <h2>航班</h2>
+    <div class="sheet">
+      <span class="tag">去程 1/6</span>
+      <h3>台北桃園 → 那霸</h3>
+      <dl><dt>航班</dt><dd class="todo">待填</dd><dt>航廈</dt><dd class="todo">待填</dd><dt>代號</dt><dd class="todo">待填</dd></dl>
     </div>
-    <div class="card p-4 space-y-2">
-      <div class="chip inline-block">回程 1/10</div>
-      <p class="text-xl font-bold">那霸 OKA → 台北桃園 TPE</p>
-      <p>航班／時間：<span class="sub">請填入</span></p>
-      <p>航廈：<span class="sub">請填入</span>　訂位代號：<span class="sub">請填入</span></p>
+    <div class="sheet">
+      <span class="tag">回程 1/10</span>
+      <h3>那霸 → 台北桃園</h3>
+      <dl><dt>航班</dt><dd class="todo">待填</dd><dt>航廈</dt><dd class="todo">待填</dd><dt>代號</dt><dd class="todo">待填</dd></dl>
     </div>
-    <h2 class="text-2xl font-black sea pt-2">🏨 住宿</h2>
-    <div class="card p-4 space-y-2">
-      <div class="chip inline-block">1/6 – 1/8 · 那霸</div>
-      <p class="text-xl font-bold">飯店名稱：<span class="sub">請填入</span></p>
-      <p>地址：<span class="sub">請填入</span></p>
-      <p>Check-in／out：<span class="sub">請填入</span></p>
-      <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%82%A3%E9%9C%B8+%E9%A3%AF%E5%BA%97">📍 在地圖找那霸飯店</a>
+    <h2>住宿</h2>
+    <div class="sheet">
+      <span class="tag">1/6 – 1/8 · 那霸</span>
+      <h3>飯店名稱待填</h3>
+      <dl><dt>地址</dt><dd class="todo">待填</dd><dt>入住</dt><dd class="todo">待填</dd><dt>退房</dt><dd class="todo">待填</dd></dl>
+      <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%82%A3%E9%9C%B8+%E9%A3%AF%E5%BA%97">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Google 地圖導航</a>
     </div>
-    <div class="card p-4 space-y-2">
-      <div class="chip inline-block">1/8 – 1/10 · 北部或那霸</div>
-      <p class="text-xl font-bold">飯店名稱：<span class="sub">請填入</span></p>
-      <p>地址：<span class="sub">請填入</span></p>
-      <p>Check-in／out：<span class="sub">請填入</span></p>
+    <div class="sheet">
+      <span class="tag">1/8 – 1/10 · 北部或那霸</span>
+      <h3>飯店名稱待填</h3>
+      <dl><dt>地址</dt><dd class="todo">待填</dd><dt>入住</dt><dd class="todo">待填</dd><dt>退房</dt><dd class="todo">待填</dd></dl>
     </div>
-    <p class="sub text-base">※ 訂好後把資料給我，我再幫你填進來。</p>
   </section>
 
-  <section id="p-tools" class="hidden space-y-4">
-    <h2 class="text-2xl font-black sea">💱 匯率換算</h2>
-    <div class="card p-4 space-y-3">
-      <label class="block font-bold">匯率（1 日幣 = ? 台幣）</label>
+  <section id="p-tools" class="page hidden" aria-label="行前清單與記帳">
+    <h2>日幣換算</h2>
+    <div class="sheet">
+      <label class="lbl" for="rate">匯率（1 日幣 = 幾元台幣）</label>
       <input id="rate" type="number" step="0.001" value="0.21" inputmode="decimal">
-      <label class="block font-bold">日幣 JPY</label>
-      <input id="jpy" type="number" placeholder="例如 1000" inputmode="decimal">
-      <label class="block font-bold">台幣 TWD</label>
+      <label class="lbl" for="jpy">日幣</label>
+      <input id="jpy" type="number" placeholder="輸入日幣金額" inputmode="decimal">
+      <label class="lbl" for="twd">台幣</label>
       <input id="twd" type="number" placeholder="自動換算" inputmode="decimal">
     </div>
-    <h2 class="text-2xl font-black sea pt-2">🧳 行前清單</h2>
-    <div id="checklist" class="card p-4 space-y-3"></div>
-    <button id="resetList" class="w-full tab-off rounded-2xl py-3 font-bold">清除全部勾選</button>
+    <h2>行前清單</h2>
+    <div class="sheet" id="checklist"></div>
+    <button id="resetList" class="ghost" type="button">清除全部勾選</button>
   </section>
 
-  <section id="p-sos" class="hidden space-y-4">
-    <h2 class="text-2xl font-black sea">🚨 緊急電話</h2>
-    <div class="card p-4 space-y-3">
-      <a class="map-btn" href="tel:110">警察 110</a>
-      <a class="map-btn" href="tel:119">火警／救護車 119</a>
-      <a class="map-btn" style="background:var(--sea)" href="tel:+886800085095">外交部旅外緊急專線 +886-800-085-095</a>
-      <a class="map-btn" style="background:var(--sea)" href="tel:+815038162787">日本觀光廳 24 小時諮詢 050-3816-2787</a>
+  <section id="p-sos" class="page hidden" aria-label="緊急聯絡與備忘">
+    <h2>緊急電話</h2>
+    <a class="call" href="tel:110">警察 110<small>日本國內撥打</small></a>
+    <a class="call" href="tel:119">火警、救護車 119<small>日本國內撥打</small></a>
+    <a class="call alt" href="tel:+886800085095">外交部旅外緊急專線<small>+886-800-085-095</small></a>
+    <a class="call alt" href="tel:+815038162787">日本觀光廳 24 小時諮詢<small>050-3816-2787</small></a>
+    <div class="sheet">
+      <h3>駐外館處</h3>
+      <p style="margin:0">沖繩由台北駐福岡經濟文化辦事處那霸分處服務。</p>
+      <p class="todo" style="margin:6px 0 0">電話與地址：出發前到外交部領事事務局官網確認後填入。</p>
     </div>
-    <div class="card p-4 space-y-1">
-      <h3 class="text-xl font-bold">🏛 駐外館處</h3>
-      <p>沖繩由台北駐福岡經濟文化辦事處那霸分處服務。</p>
-      <p class="sub">電話／地址：請出發前至外交部領事事務局官網確認並填入。</p>
-    </div>
-    <div class="card p-4 space-y-1">
-      <h3 class="text-xl font-bold">📶 網卡／eSIM</h3>
-      <p class="sub">供應商、天數、啟用方式：請填入</p>
-    </div>
-    <div class="card p-4 space-y-1">
-      <h3 class="text-xl font-bold">🛡 旅遊保險</h3>
-      <p class="sub">保險公司、保單號碼、理賠專線：請填入</p>
-    </div>
-    <div class="card p-4 space-y-1">
-      <h3 class="text-xl font-bold">📝 備忘</h3>
-      <p>1 月沖繩約 15–20°C，海邊風大，帶薄外套。</p>
-      <p>開車需備「駕照日文譯本」＋台灣駕照正本。</p>
+    <div class="sheet"><h3>網卡或 eSIM</h3><p class="todo" style="margin:0">供應商、天數、啟用方式：待填</p></div>
+    <div class="sheet"><h3>旅遊保險</h3><p class="todo" style="margin:0">保險公司、理賠專線：待填</p></div>
+    <div class="sheet">
+      <h3>備忘</h3>
+      <p style="margin:0 0 6px">1 月沖繩約 15 至 20 度，海邊風大，帶薄外套。</p>
+      <p style="margin:0">租車需要台灣駕照正本和日文譯本。</p>
     </div>
   </section>
 </main>
 
-<footer class="fixed bottom-0 inset-x-0 z-20 grid grid-cols-4" style="background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)">
-  <button data-p="days" class="nav py-2 text-center"><div class="text-2xl">🗓</div><div class="text-sm font-bold">行程</div></button>
-  <button data-p="stay" class="nav py-2 text-center"><div class="text-2xl">🏨</div><div class="text-sm font-bold">航班住宿</div></button>
-  <button data-p="tools" class="nav py-2 text-center"><div class="text-2xl">🧳</div><div class="text-sm font-bold">清單匯率</div></button>
-  <button data-p="sos" class="nav py-2 text-center"><div class="text-2xl">🚨</div><div class="text-sm font-bold">緊急備忘</div></button>
-</footer>
+<nav class="dock" aria-label="主要分頁">
+  <button type="button" data-p="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>行程</button>
+  <button type="button" data-p="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg>航班住宿</button>
+  <button type="button" data-p="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M4 17l2 2 3-3M12 8h8M12 18h8"/></svg>清單匯率</button>
+  <button type="button" data-p="sos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3Z"/><path d="M12 9v5M12 16.5v.5"/></svg>緊急備忘</button>
+</nav>
 
 <script>
 const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const days=[
-{d:"1/6 三",t:"抵達那霸・國際通",s:[
-["午後","那霸機場 → 飯店","單軌電車 Yui Rail 約 15 分","1 小時","先寄放行李、Check-in。買 Yui Rail 1–2 日券較划算。","那霸機場"],
-["16:30","國際通","步行","2–3 小時","必吃：沖繩麵、石垣牛串燒、紅芋塔。","那霸 國際通"],
-["19:00","牧志公設市場","步行 10 分","1.5 小時","一樓買海鮮、二樓代客料理，晚餐首選。","牧志公設市場"]]},
-{d:"1/7 四",t:"首里城與古都散策",s:[
-["09:00","首里城公園","單軌至首里站＋步行 15 分","2.5 小時","收費區約 ¥400。正殿復原進度與開放區域請查官網。","首里城公園"],
-["12:00","首里そば／首里午餐","步行","1 小時","首里一帶有不少沖繩麵老店。","首里そば 首里"],
-["14:00","玉陵・金城町石疊道","步行","1.5 小時","世界遺產王陵與石板坡道，拍照很美。","玉陵"],
-["17:00","返回那霸休息","單軌電車","—","晚餐可選居酒屋，品嚐泡盛與海葡萄。","那霸 居酒屋"]]},
-{d:"1/8 五",t:"美麗海水族館（北部）",s:[
-["08:00","租車出發","高速公路＋國道，約 2 小時","2 小時","建議當天租車；也可搭高速巴士 117／120。","那霸機場 租車"],
-["10:30","沖繩美麗海水族館","自駕","3–4 小時","門票約 ¥2,180（以官網為準）。黑潮之海鯨鯊必看，下午有海豚秀。","沖繩美麗海水族館"],
-["14:30","備瀬福木林道","自駕 5 分","1 小時","古老福木並木，可租腳踏車慢慢逛。","備瀬のフクギ並木"],
-["16:00","古宇利大橋／古宇利島","自駕 30 分","1.5 小時","跨海大橋，日落前拍照；島上蝦蝦飯有名。","古宇利大橋"],
-["18:30","返回那霸","自駕約 1.5 小時","—","可還車後在市區用晚餐。","那霸"]]},
-{d:"1/9 六",t:"Parco City 購物與海邊",s:[
-["10:30","Parco City（浦添）","單軌＋公車或計程車","3–4 小時","沖繩最大型購物商場，日系品牌與美食街。","PARCO CITY 浦添"],
-["14:30","美國村 American Village","公車或計程車約 30–40 分","2.5 小時","摩天輪、海邊日落、美式雜貨與咖啡。","美國村 北谷"],
-["18:30","日落海灘（北谷）","步行","1 小時","夕陽名所，天氣好別錯過。","北谷 日落海灘"]]},
-{d:"1/10 日",t:"伴手禮與返程",s:[
-["09:30","退房／國際通補買伴手禮","步行","2 小時","必買：紅芋塔、黑糖、シークヮーサー飲品。","國際通 伴手禮"],
-["12:00","那霸機場","單軌電車","—","提早 2.5 小時抵達，機場免稅店可補買。","那霸機場"]]}
+{d:"1/6（三）",a:"那霸",t:"抵達那霸、國際通散步",sun:"日落約 18:05",s:[
+["午後","那霸機場到飯店","單軌電車 Yui Rail，約 15 分","1 小時","先寄放行李、辦理入住。買 1 至 2 日券比較划算。","那霸機場"],
+["16:30","國際通","步行","2 至 3 小時","必吃：沖繩麵、石垣牛串燒、紅芋塔。","那霸 國際通"],
+["19:00","牧志公設市場","步行 10 分","1.5 小時","一樓挑海鮮，二樓代客料理，適合當晚餐。","牧志公設市場"]]},
+{d:"1/7（四）",a:"首里",t:"首里城與古都石板路",sun:"日落約 18:06",s:[
+["09:00","首里城公園","單軌到首里站，再步行 15 分","2.5 小時","收費區約 ¥400。正殿復原進度與開放區域請查官網。","首里城公園"],
+["12:00","首里午餐","步行","1 小時","附近有不少沖繩麵老店。","首里そば 首里"],
+["14:00","玉陵與金城町石疊道","步行","1.5 小時","世界遺產王陵，石板坡道很好拍。","玉陵"],
+["17:00","回那霸休息","單軌電車","—","晚餐可以吃居酒屋，試泡盛和海葡萄。","那霸 居酒屋"]]},
+{d:"1/8（五）",a:"北部",t:"美麗海水族館與古宇利島",sun:"日落約 18:07",s:[
+["08:00","租車出發","高速公路加國道，約 2 小時","2 小時","建議當天租車，也可以搭高速巴士 117 或 120。","那霸機場 租車"],
+["10:30","沖繩美麗海水族館","自駕","3 至 4 小時","門票約 ¥2,180，以官網為準。黑潮之海的鯨鯊必看，下午有海豚秀。","沖繩美麗海水族館"],
+["14:30","備瀨福木林道","自駕 5 分","1 小時","古老福木夾道，可以租腳踏車慢慢逛。","備瀬のフクギ並木"],
+["16:00","古宇利大橋與古宇利島","自駕 30 分","1.5 小時","跨海大橋，日落前拍照。島上的蝦蝦飯有名。","古宇利大橋"],
+["18:30","回那霸","自駕約 1.5 小時","—","還車後在市區吃晚餐。","那霸"]]},
+{d:"1/9（六）",a:"中部",t:"Parco City 與美國村日落",sun:"日落約 18:08",s:[
+["10:30","Parco City（浦添）","單軌加公車，或搭計程車","3 至 4 小時","沖繩最大的購物商場，有日系品牌和美食街。","PARCO CITY 浦添"],
+["14:30","美國村","公車或計程車，約 30 至 40 分","2.5 小時","摩天輪、海邊、美式雜貨和咖啡店。","美國村 北谷"],
+["18:00","北谷日落海灘","步行","1 小時","夕陽名所，天氣好別錯過。","北谷 日落海灘"]]},
+{d:"1/10（日）",a:"那霸",t:"伴手禮與返程",sun:"",s:[
+["09:30","退房，國際通補買伴手禮","步行","2 小時","必買：紅芋塔、黑糖、シークヮーサー飲品。","國際通 伴手禮"],
+["12:00","那霸機場","單軌電車","—","提早 2.5 小時抵達，免稅店可以補買。","那霸機場"]]}
 ];
-const tabs=document.getElementById("dayTabs"),box=document.getElementById("p-days");
+const tabs=document.getElementById("tabs"),box=document.getElementById("p-days");
 days.forEach((x,i)=>{
- const b=document.createElement("button");b.textContent="Day "+(i+1);
- b.className="shrink-0 rounded-full px-5 py-2 font-bold text-lg tab-off";b.dataset.i=i;
- b.onclick=()=>{document.getElementById("d"+i).scrollIntoView({behavior:"smooth"});showPage("days");mark(i)};
- tabs.appendChild(b);
- const sec=document.createElement("div");sec.id="d"+i;sec.className="mb-8";
- sec.innerHTML=`<div class="mb-3"><span class="chip">Day ${i+1} · ${x.d}</span><h2 class="text-2xl font-black mt-1">${x.t}</h2></div><div class="tl space-y-5">`+
- x.s.map(s=>`<div class="relative card p-4"><span class="dot"></span>
- <div class="text-xl font-black sea">${s[0]}</div>
- <div class="text-xl font-bold">${s[1]}</div>
- <p>🚆 ${s[2]}</p><p>⏱ 停留 ${s[3]}</p><p class="sub">📝 ${s[4]}</p>
- <a class="map-btn mt-3" target="_blank" rel="noopener" href="${G(s[5])}">📍 Google 地圖導航</a></div>`).join("")+`</div>`;
- box.appendChild(sec);
+  const b=document.createElement("button");
+  b.type="button";b.className="tab";b.textContent="Day "+(i+1);
+  b.onclick=()=>{showPage("days");document.getElementById("d"+i).scrollIntoView({behavior:"smooth"});mark(i)};
+  tabs.appendChild(b);
+  const sec=document.createElement("article");sec.id="d"+i;
+  sec.innerHTML=
+   `<div class="band"><div class="band-in"><div class="num" aria-hidden="true">${i+1}</div><div class="date">Day ${i+1}　${x.d}</div><h2 class="dtitle" style="padding-right:64px">${x.t}</h2></div>`+
+   `<div class="hanko" aria-label="地區">${x.a}</div>${x.sun?`<div class="sun">${x.sun}，傍晚的行程抓早一點。</div>`:""}</div>`+
+   `<div class="stops">`+x.s.map(s=>
+   `<div class="stop"><div class="time">${s[0]}</div><div class="body">
+     <h3 class="place">${s[1]}</h3>
+     <dl><dt>交通</dt><dd>${s[2]}</dd><dt>停留</dt><dd>${s[3]}</dd><dt>備註</dt><dd class="note">${s[4]}</dd></dl>
+     <a class="go" target="_blank" rel="noopener" href="${G(s[5])}">${PIN}Google 地圖導航</a></div></div>`).join("")+`</div>`;
+  box.appendChild(sec);
 });
-function mark(n){[...tabs.children].forEach((b,i)=>{b.className="shrink-0 rounded-full px-5 py-2 font-bold text-lg "+(i===n?"tab-on":"tab-off")})}
+function mark(n){[...tabs.children].forEach((b,i)=>{if(i===n)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
 mark(0);
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.id.slice(1);mark(n);tabs.children[n].scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-30% 0px -60% 0px"});
-days.forEach((_,i)=>io.observe(document.getElementById("d"+i)));
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.id.slice(1);mark(n);tabs.children[n].scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-25% 0px -65% 0px"});
+  days.forEach((_,i)=>io.observe(document.getElementById("d"+i)));
+}
 
 function showPage(p){
- ["days","stay","tools","sos"].forEach(k=>document.getElementById("p-"+k).classList.toggle("hidden",k!==p));
- tabs.parentElement.style.display=p==="days"?"":"none";
- document.querySelectorAll(".nav").forEach(b=>{b.style.color=b.dataset.p===p?"var(--sea)":"var(--sub)"});
- if(p!=="days")window.scrollTo(0,0);
+  ["days","stay","tools","sos"].forEach(k=>document.getElementById("p-"+k).classList.toggle("hidden",k!==p));
+  tabs.classList.toggle("hidden",p!=="days");
+  document.querySelectorAll(".dock button").forEach(b=>{if(b.dataset.p===p)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(p!=="days")window.scrollTo(0,0);
 }
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.p));
+document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>showPage(b.dataset.p));
 showPage("days");
-tabs.parentElement.style.display="";
 
-const items=["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日幣現金／信用卡","機票／訂房憑證","駕照＋日文譯本","網卡或 eSIM","行動電源・充電線","轉接頭（日本 A 型兩孔）","薄外套／防風外套","泳衣（水族館周邊海灘可選）","常備藥品・保險資料","環保袋（伴手禮）"];
+/* countdown to 2027-01-06 */
+(function(){
+  const t=new Date(2027,0,6),n=new Date();n.setHours(0,0,0,0);
+  const d=Math.round((t-n)/86400000),el=document.getElementById("count");
+  if(d>0)el.textContent="出發倒數 "+d+" 天";
+  else if(d>=-4)el.textContent="旅行中";
+})();
+
+const items=["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日幣現金、信用卡","機票、訂房憑證","駕照加日文譯本","網卡或 eSIM","行動電源、充電線","轉接頭（日本 A 型兩孔）","薄外套、防風外套","泳衣（水族館周邊海灘可選）","常備藥品、保險資料","環保袋（裝伴手禮）"];
 const KEY="okinawa-checks";let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const cl=document.getElementById("checklist");
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function drawList(){cl.innerHTML=items.map((t,i)=>`<label class="flex items-center gap-3"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><span style="${st[i]?"text-decoration:line-through;opacity:.6":""}">${t}</span></label>`).join("");
- cl.querySelectorAll("input").forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;save();drawList()})}
+function drawList(){
+  cl.innerHTML=items.map((t,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><span>${t}</span></label>`).join("");
+  cl.querySelectorAll("input").forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;save()});
+}
 drawList();
 document.getElementById("resetList").onclick=()=>{st={};save();drawList()};
 
@@ -189,7 +282,7 @@ const r=document.getElementById("rate"),j=document.getElementById("jpy"),t=docum
 const rv=()=>parseFloat(r.value)||0;
 j.oninput=()=>{t.value=j.value?(j.value*rv()).toFixed(0):""};
 t.oninput=()=>{j.value=(t.value&&rv())?(t.value/rv()).toFixed(0):""};
-r.oninput=()=>j.oninput();
+r.oninput=()=>{j.value?j.oninput():t.oninput()};
 </script>
 </body>
 </html>
